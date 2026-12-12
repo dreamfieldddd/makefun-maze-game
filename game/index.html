@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tideglass Labyrinth — a timed maze of shards and embers</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☀</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="shell">
+  <header id="banner">
+    <div>
+      <h1>TIDEGLASS LABYRINTH</h1>
+      <p id="tagline">Gather the tide shards, mind the embers, and slip out through the sun gate.</p>
+    </div>
+    <div id="levelBadge">LEVEL <strong id="hudLevel">1</strong><span id="levelName">Shallow Reefs</span></div>
+  </header>
+
+  <section id="stage">
+    <div id="boardWrap">
+      <canvas id="board" width="780" height="560" aria-label="The maze"></canvas>
+      <div id="overlay" hidden>
+        <h2 id="overlayTitle">The tide is in</h2>
+        <p id="overlayBody"></p>
+        <button id="overlayButton" type="button">Begin the run</button>
+        <p id="overlayHint">WASD / arrow keys to walk · click any corridor to path there · P pause · R restart · M mute</p>
+      </div>
+      <div id="toast" hidden></div>
+    </div>
+
+    <aside id="panel">
+      <div class="statGrid">
+        <div class="stat"><span>TIME</span><strong id="hudTime">0:00.0</strong></div>
+        <div class="stat"><span>STEPS</span><strong id="hudSteps">0</strong></div>
+        <div class="stat"><span>SHARDS</span><strong id="hudShards">◆ 0 / 3</strong></div>
+        <div class="stat"><span>SCORE</span><strong id="hudScore">0</strong></div>
+      </div>
+
+      <h2 id="mapTitle">Chart of the deep <span id="hudCharted">0% charted</span></h2>
+      <canvas id="minimap" width="300" height="300" aria-label="Explored map"></canvas>
+      <p id="mapLegend"><i class="dot you"></i> you <i class="dot shard"></i> shard <i class="dot gate"></i> sun gate <i class="dot ember"></i> ember (+5s)</p>
+
+      <div id="objective">
+        <h2>Objective</h2>
+        <p id="objectiveText">Collect 3 tide shards to wake the sun gate, then reach it before your nerve runs out. Embers add 5 seconds. Every corridor you walk is inked onto the chart.</p>
+      </div>
+
+      <div id="controls">
+        <button id="pauseButton" type="button">Pause</button>
+        <button id="restartButton" type="button">Restart level</button>
+        <button id="soundButton" type="button">Sound: on</button>
+      </div>
+      <p id="keys">Keyboard: WASD / arrows · Mouse: click a corridor and you will pathfind there · Shift: hurry</p>
+    </aside>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
